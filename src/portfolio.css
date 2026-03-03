@@ -1,0 +1,689 @@
+
+
+*
+ {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #0d0d1a;
+  color: #e8e8e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(13, 13, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(100, 255, 218, 0.08);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo {
+  font-family: "Courier New", monospace;
+  color: #64ffda;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav__link {
+  background: none;
+  border: none;
+  color: #8888aa;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.nav__link:hover {
+  color: #64ffda;
+}
+
+.nav__link--active {
+  color: #64ffda;
+  border-bottom: 1px solid #64ffda;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section--alt {
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 32px;
+  margin: 2rem auto;
+}
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title__sub {
+  color: #64ffda;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.section-title__main {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-family: "Georgia", serif;
+  font-weight: 700;
+  color: #e8e8e8;
+}
+
+.section-title__bar {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #64ffda, #a78bfa);
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero__bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgba(100, 255, 218, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Two-column layout: text left, image right */
+.hero__inner {
+ position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  width: 100%;
+}
+
+.hero__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero__greeting {
+  color: #64ffda;
+  font-family: "Courier New", monospace;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+.hero__name {
+  font-size: clamp(1rem, 6vw, 3rem);
+  font-family: "Georgia", serif;
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #e8e8e8 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__bio {
+  color: #6666aa;
+  font-size: 1.05rem;
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.hero__cta-group {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Role badge — click ↻ to cycle titles, powered by useState */
+.hero__role-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  min-height: 2.5rem;
+}
+
+.hero__role {
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  color: #64ffda;
+  font-family: "Courier New", monospace;
+  letter-spacing: 1px;
+}
+
+.hero__role-btn {
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.25);
+  color: #64ffda;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.hero__role-btn:hover {
+  background: rgba(100, 255, 218, 0.18);
+  transform: rotate(180deg);
+}
+
+/* ── Image side ── */
+.hero__image-wrap {
+  flex-shrink: 0;
+  position: relative;
+  width: 340px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 36px;
+  background: conic-gradient(from 0deg, #64ffda, #a78bfa, #ff6ec7, #64ffda);
+  animation: spinRing 4s linear infinite;
+}
+
+.hero__image-box {
+  position: absolute;
+  inset: 4px;
+  border-radius: 30px;
+  overflow: hidden;     /* this clips the image inside the rounded box */
+  background: #0d0d1a;
+}
+
+
+/* Spinning gradient ring */
+/* .hero__image-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 36px;
+  background: conic-gradient(
+    from 0deg,
+    #64ffda,
+    #a78bfa,
+    #ff6ec7,
+    #64ffda
+  );
+  animation: spinRing 4s linear infinite;
+  z-index: 0;
+} */
+
+/* Soft gap between ring and photo */
+/* .hero__image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 32px;
+  background: #0d0d1a;
+  z-index: 1;
+} */
+
+/* Outer glow blob behind image */
+/* .hero__image-glow {
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(100, 255, 218, 0.12) 0%,
+    rgba(167, 139, 250, 0.08) 50%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 0;
+} */
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transform: scale(1.07);
+  transition: transform 0.4s ease;
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+.hero__image-wrap:hover .hero__image {
+  transform: scale(1.11);
+}
+
+/* .hero__image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 30px;
+  background: linear-gradient(160deg, rgba(100, 255, 218, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+} */
+
+
+.btn {
+  padding: 0.8rem 2rem;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+
+.btn--outline-accent {
+  background: transparent;
+  border: 1.5px solid #64ffda;
+  color: #64ffda;
+}
+
+.btn--outline-accent:hover {
+  background: rgba(100, 255, 218, 0.1);
+}
+
+.btn--outline-purple {
+  background: linear-gradient(135deg, rgba(100, 255, 218, 0.1), rgba(167, 139, 250, 0.1));
+  border: 1.5px solid #a78bfa;
+  color: #a78bfa;
+}
+
+.btn--outline-purple:hover {
+  background: rgba(167, 139, 250, 0.15);
+}
+
+.btn--gradient {
+  background: linear-gradient(135deg, #64ffda, #a78bfa);
+  border: none;
+  color: #0d0d1a;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1rem;
+  width: 100%;
+}
+
+.btn--gradient:hover {
+  opacity: 0.88;
+}
+
+.btn--ghost {
+  background: none;
+  border: 1px solid #2a2a3e;
+  border-radius: 8px;
+  color: #8888aa;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: "Courier New", monospace;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn--ghost:hover {
+  border-color: #64ffda;
+  color: #64ffda;
+}
+
+.btn--send-another {
+  margin-top: 1.5rem;
+  background: none;
+  border: 1px solid #64ffda;
+  color: #64ffda;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+}
+
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about__text p {
+  color: #8888aa;
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.about__text p:last-child {
+  margin-bottom: 0;
+}
+
+.about__highlight {
+  color: #64ffda;
+}
+
+.about__highlight--purple {
+  color: #a78bfa;
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat-card {
+  background: #141420;
+  border: 1px solid #2a2a3e;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.stat-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #64ffda;
+  font-family: "Georgia", serif;
+}
+
+.stat-card__label {
+  font-size: 0.8rem;
+  color: #6666aa;
+  font-family: "Courier New", monospace;
+  margin-top: 0.3rem;
+}
+.skills__wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.skill-bar {
+  margin-bottom: 1.5rem;
+}
+
+.skill-bar__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.skill-bar__name {
+  color: #c8c8c8;
+  font-size: 0.95rem;
+  font-family: "Courier New", monospace;
+}
+
+.skill-bar__percent {
+  color: #64ffda;
+  font-size: 0.85rem;
+}
+
+.skill-bar__track {
+  background: #1e1e2e;
+  border-radius: 50px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.skill-bar__fill {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #64ffda, #a78bfa);
+  box-shadow: 0 0 12px rgba(100, 255, 218, 0.4);
+  animation: growBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes growBar {
+  from { width: 0%; }
+  to   { width: var(--skill-level); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes growBar {
+  from { width: 0%; }
+  to   { width: var(--skill-level); }
+  /* Note: --skill-level is set inline in JSX per bar, e.g. style="--skill-level: 80%" */
+  /* This is NOT a CSS variable you define — it's passed from React as a style prop */
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: #141420;
+  border: 1px solid #2a2a3e;
+  border-radius: 16px;
+  padding: 2rem;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover {
+  background: #1a1a2e;
+  border-color: #64ffda;
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(100, 255, 218, 0.08);
+}
+
+.project-card__emoji {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-card__title {
+  color: #e8e8e8;
+  font-family: "Georgia", serif;
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.project-card__desc {
+  color: #8888aa;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.project-card__tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(100, 255, 218, 0.08);
+  color: #64ffda;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  font-family: "Courier New", monospace;
+}
+
+.contact__wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact__input,
+.contact__textarea {
+  background: #141420;
+  border: 1px solid #2a2a3e;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  color: #e8e8e8;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  width: 100%;
+}
+
+.contact__input::placeholder,
+.contact__textarea::placeholder {
+  color: #444466;
+}
+
+.contact__input:focus,
+.contact__textarea:focus {
+  border-color: #64ffda;
+}
+
+.contact__textarea {
+  resize: vertical;
+}
+
+.contact__success {
+  text-align: center;
+  padding: 3rem;
+  background: rgba(100, 255, 218, 0.05);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  border-radius: 16px;
+}
+
+.contact__success-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.contact__success h3 {
+  color: #64ffda;
+  margin-bottom: 0.5rem;
+}
+
+.contact__success p {
+  color: #8888aa;
+}
+
+.contact__socials {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: #444466;
+  font-size: 0.85rem;
+  font-family: "Courier New", monospace;
+  border-top: 1px solid #1a1a2e;
+}
+
+.footer__accent {
+  color: #64ffda;
+}
+@media (max-width: 768px) {
+  .nav__links {
+    display: none;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero__inner {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .hero__image-wrap {
+    width: 220px;
+    height: 270px;
+  }
+
+  .hero__bio {
+    max-width: 100%;
+  }
+
+  .hero__cta-group {
+    justify-content: center;
+  }
+
+  .contact__socials {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 5rem 1.2rem 3rem;
+  }
+
+  .hero__cta-group {
+    flex-direction: column;
+  }
+
+  .about__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
